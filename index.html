@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridline Research: Architecting the Future with Precision and Insight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for a clean, professional look -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-blue: #007bff;
+            --dark-blue: #0056b3;
+            --light-blue: #e0f2ff;
+            --gradient-start: #0a2342; /* Darker blue for gradients */
+            --gradient-end: #1a4d7c;   /* Lighter blue for gradients */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+            --text-color: #495057;
+            --heading-color: #212529;
+            --border-color: #dee2e6;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--dark-blue);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+            opacity: 0; /* Hidden by default for animation */
+            transform: translateY(20px); /* Slightly moved down for animation */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .logo span {
+            color: var(--dark-gray);
+        }
+
+        .nav-menu ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu ul li a {
+            color: var(--dark-gray);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu ul li a:hover::after,
+        .nav-menu ul li a.active-link::after {
+            width: 100%;
+        }
+
+        .nav-menu .cta-button {
+            margin-left: 30px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark-gray);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 180px 20px 100px; /* Adjust padding to account for fixed header */
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 1%, transparent 10%),
+                        radial-gradient(circle at top left, rgba(255,255,255,0.03) 1%, transparent 15%);
+            animation: moveGradient 20s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(10%, 10%); }
+            50% { transform: translate(0, 0); }
+            75% { transform: translate(-10%, -10%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            font-weight: 700;
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        .hero .hero-buttons .btn {
+            margin: 0 10px;
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Featured Insights Section */
+        .insights-section {
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .insights-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .insight-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+        }
+
+        .insight-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .insight-card-content {
+            padding: 25px;
+        }
+
+        .insight-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--heading-color);
+        }
+
+        .insight-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .insight-card a {
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .insights-section .btn {
+            margin-top: 40px;
+        }
+
+        /* Capabilities Section */
+        .capabilities-section {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .capabilities-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .capability-card {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+        }
+
+        .capability-card .icon {
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--light-blue);
+        }
+
+        .capability-card .icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .capability-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .service-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .service-item h4 {
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+        }
+
+        .capabilities-section .btn {
+            margin-top: 40px;
+        }
+
+        /* About Us Section */
+        .about-section {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px; /* Ensure image doesn't get too small */
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px var(--shadow-medium);
+        }
+
+        /* Client Impact Section */
+        .client-impact-section {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .client-impact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .impact-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+        }
+
+        .impact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .impact-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .client-impact-section .btn {
+            margin-top: 40px;
+        }
+
+        /* Call-to-Action Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gradient-end) 0%, var(--gradient-start) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section .cta-buttons .btn {
+            background: var(--white);
+            color: var(--primary-blue);
+            margin: 0 10px;
+        }
+
+        .cta-section .cta-buttons .btn:hover {
+            background: var(--light-blue);
+            color: var(--dark-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-col .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-col .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-col .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-col .newsletter-signup input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .footer-col .newsletter-signup input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-col .newsletter-signup .btn {
+            width: 100%;
+            padding: 10px;
+            font-size: 0.9rem;
+            background: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu ul {
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .nav-menu {
+                display: none; /* Hide navigation on mobile by default */
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Below header */
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: 0 4px 10px var(--shadow-light);
+                padding: 20px 0;
+                text-align: center;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .header .nav-menu.active {
+                display: flex; /* Show when active */
+            }
+
+            .nav-menu ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-menu ul li a {
+                padding: 10px 0;
+                display: block;
+            }
+
+            .nav-menu .cta-button {
+                margin: 20px 0 0;
+            }
+
+            .hamburger {
+                display: flex; /* Show hamburger icon */
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .hero {
+                padding: 150px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero .hero-buttons .btn {
+                margin: 0;
+                width: 80%; /* Make buttons wider */
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .insights-grid,
+            .capabilities-grid,
+            .services-list,
+            .impact-grid,
+            .footer-grid {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .cta-section p {
+                font-size: 1rem;
+            }
+
+            .cta-section .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cta-section .cta-buttons .btn {
+                margin: 0;
+                width: 80%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="#home" class="logo">Gridline<span>Research</span></a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-link active-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
+                    <li><a href="#insights" class="nav-link">Insights</a></li>
+                    <li><a href="#contact-cta" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="#contact-cta" class="btn cta-button">Get in Touch</a>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero active">
+            <div class="container">
+                <h1>Architecting the Future with Precision and Insight</h1>
+                <p>Empowering leaders with data-driven strategies to navigate a complex world.</p>
+                <div class="hero-buttons">
+                    <a href="#capabilities" class="btn">Discover Our Capabilities</a>
+                    <a href="#insights" class="btn btn-outline">Explore Insights</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="about-section">
+            <div class="container about-content">
+                <div class="about-text">
+                    <h2>Who We Are</h2>
+                    <p>Gridline Research is an independent industry research firm focused on the architecture of markets, business models, and competitive systems. Our work exists at the intersection of structured thinking, first-principles inquiry, and domain-specific depth. We specialize in constructing actionable, decision-grade frameworks that translate ambiguity into alignment — from early-stage hypothesis to boardroom execution.</p>
+                    <p>At Gridline Research, we are driven by a singular purpose: to illuminate the path forward for organizations shaping the future. We combine intellectual rigor with a global perspective to deliver insights that not only anticipate change but define it. Our mission is to empower our clients to make bold, informed decisions that drive sustainable growth and societal impact in an ever-evolving world.</p>
+                    <a href="#" class="btn btn-outline">Learn More About Our Mission</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://placehold.co/600x400/0a2342/ffffff?text=Strategic+Clarity" alt="Strategic Clarity">
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities Section -->
+        <section id="capabilities" class="capabilities-section">
+            <div class="container">
+                <h2>Our Capabilities</h2>
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <div class="icon"><script>lucide.createIcons();</script><i data-lucide="trending-up"></i></div>
+                        <h3>Economic Transformation</h3>
+                        <p>We analyze global trade dynamics, productivity trends, and macroeconomic shifts to guide organizations through economic volatility and opportunity.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="icon"><script>lucide.createIcons();</script><i data-lucide="lightbulb"></i></div>
+                        <h3>Technology & Innovation</h3>
+                        <p>From artificial intelligence to next-generation infrastructure, we identify disruptive technologies and provide strategies to harness their potential.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="icon"><script>lucide.createIcons();</script><i data-lucide="leaf"></i></div>
+                        <h3>Sustainability & Resilience</h3>
+                        <p>We deliver actionable roadmaps for achieving net-zero goals, navigating the energy transition, and building climate-resilient operations.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="icon"><script>lucide.createIcons();</script><i data-lucide="users"></i></div>
+                        <h3>Workforce of the Future</h3>
+                        <p>We explore evolving labor markets, skill ecosystems, and organizational strategies to empower businesses to attract, retain, and develop top talent.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="icon"><script>lucide.createIcons();</script><i data-lucide="shopping-cart"></i></div>
+                        <h3>Consumer & Market Insights</h3>
+                        <p>We uncover shifting consumer behaviors and market trends, enabling brands to anticipate demand and seize competitive advantage.</p>
+                    </div>
+                </div>
+
+                <h3>Our Services</h3>
+                <div class="services-list">
+                    <div class="service-item">
+                        <h4>Strategic Advisory</h4>
+                        <p>Bespoke strategies to tackle your most pressing challenges, from market expansion to operational transformation.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>Insight Reports</h4>
+                        <p>Comprehensive, data-rich reports that distill complex trends into clear, actionable recommendations, presented with visual sophistication.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>Executive Engagement</h4>
+                        <p>Immersive workshops and strategy sessions to align leadership teams and accelerate decision-making.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>Ongoing Advisory</h4>
+                        <p>Continuous support to ensure your strategies evolve in lockstep with global shifts and organizational priorities.</p>
+                    </div>
+                </div>
+                <a href="#" class="btn">Explore Our Services</a>
+            </div>
+        </section>
+
+        <!-- Featured Insights Section -->
+        <section id="insights" class="insights-section">
+            <div class="container">
+                <h2>Insights That Shape the Future</h2>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <img src="https://placehold.co/600x200/1a4d7c/ffffff?text=Energy+Transition" alt="Energy Transition Report">
+                        <div class="insight-card-content">
+                            <h3>Navigating the Energy Transition: Strategies for 2030</h3>
+                            <p>A deep dive into the shifts required for sustainable energy futures and how businesses can adapt.</p>
+                            <a href="#">Read More <script>lucide.createIcons();</script><i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <img src="https://placehold.co/600x200/0a2342/ffffff?text=AI+Innovation" alt="AI Innovation Report">
+                        <div class="insight-card-content">
+                            <h3>The AI Revolution: Unlocking Value in the New Economy</h3>
+                            <p>Explore how artificial intelligence is reshaping industries and creating unprecedented opportunities for growth.</p>
+                            <a href="#">Read More <script>lucide.createIcons();</script><i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <img src="https://placehold.co/600x200/007bff/ffffff?text=Market+Dynamics" alt="Market Dynamics Report">
+                        <div class="insight-card-content">
+                            <h3>Global Market Dynamics: Trends and Outlook 2025</h3>
+                            <p>An essential analysis of the macroeconomic forces and consumer shifts defining the global landscape.</p>
+                            <a href="#">Read More <script>lucide.createIcons();</script><i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-outline">View All Insights</a>
+            </div>
+        </section>
+
+        <!-- Client Impact Section -->
+        <section id="clients" class="client-impact-section">
+            <div class="container">
+                <h2>Driving Transformative Outcomes</h2>
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h3>Fortune 500 Net-Zero Strategy</h3>
+                        <p>Helped a leading Fortune 500 firm develop and implement a comprehensive strategy to achieve their ambitious net-zero emissions goals by 2040.</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>Startup Market Leadership</h3>
+                        <p>Guided an innovative tech startup from seed funding to market leadership within 3 years, through targeted market entry and GTM strategies.</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>Policy Framework Development</h3>
+                        <p>Collaborated with a governmental body to design a new policy framework for sustainable urban development, impacting millions of citizens.</p>
+                    </div>
+                </div>
+                <a href="#" class="btn">See Our Impact</a>
+            </div>
+        </section>
+
+        <!-- Call-to-Action Section -->
+        <section id="contact-cta" class="cta-section">
+            <div class="container">
+                <h2>Shape Tomorrow, Today</h2>
+                <p>Partner with Gridlines Research to unlock transformative strategies and redefine what’s possible.</p>
+                <div class="cta-buttons">
+                    <a href="mailto:connect@gridlinesresearch.com" class="btn">Contact Us</a>
+                    <a href="#" class="btn btn-outline">Request a Consultation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Capabilities</h4>
+                <ul>
+                    <li><a href="#capabilities">Research Pillars</a></li>
+                    <li><a href="#capabilities">Our Services</a></li>
+                    <li><a href="#">Custom Research</a></li>
+                    <li><a href="#">Market Entry</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Insights</h4>
+                <ul>
+                    <li><a href="#insights">Reports</a></li>
+                    <li><a href="#insights">Articles</a></li>
+                    <li><a href="#clients">Case Studies</a></li>
+                    <li><a href="#">Webinars</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Email: <a href="mailto:connect@gridlinesresearch.com">connect@gridlinesresearch.com</a></li>
+                    <li>Phone: +1 (123) 456-7890</li>
+                    <li>Address: 123 Strategy Ave, Suite 400, Innovation City, CA 90210</li>
+                </ul>
+                <div class="social-icons">
+                    <a href="#" aria-label="LinkedIn"><script>lucide.createIcons();</script><i data-lucide="linkedin"></i></a>
+                    <a href="#" aria-label="Twitter"><script>lucide.createIcons();</script><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><script>lucide.createIcons();</script><i data-lucide="facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Stay updated with our latest insights.</p>
+                <div class="newsletter-signup">
+                    <input type="email" placeholder="Your email address">
+                    <button class="btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Gridline Research. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            // Function to activate section and update nav link
+            const activateSection = (id) => {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                const targetSection = document.getElementById(id);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    // Scroll to the section with an offset for the fixed header
+                    window.scrollTo({
+                        top: targetSection.offsetTop - document.querySelector('.header').offsetHeight,
+                        behavior: 'smooth'
+                    });
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active-link');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active-link');
+                    }
+                });
+
+                // Close mobile menu if open
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            };
+
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    activateSection(targetId);
+                });
+            });
+
+            // Handle hamburger menu click
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            });
+
+            // Initial section activation based on URL hash or default to home
+            const initialHash = window.location.hash.substring(1);
+            if (initialHash && document.getElementById(initialHash)) {
+                activateSection(initialHash);
+            } else {
+                activateSection('home');
+            }
+
+            // Observe sections for scroll-based activation (optional, for subtle animation on scroll)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2 // Trigger when 20% of the section is visible
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: update active link in header based on scroll position
+                        // This might conflict with click-based active link, so use carefully.
+                        // For this design, click-based active link is prioritized.
+                    } else {
+                        // Optional: remove active class when not intersecting
+                        // entry.target.classList.remove('active');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            // Ensure Lucide icons are rendered after DOM is ready
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+
